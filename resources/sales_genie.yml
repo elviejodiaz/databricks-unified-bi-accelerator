@@ -1,0 +1,19 @@
+# =====================================================================================
+# Title                : Sales Genie Agent Resource Wrapper
+# Bundle               : databricks-unified-bi-accelerator
+# Author               : elviejodiaz
+# Purpose/Description  : Declares the Genie Agent as a native genie_spaces bundle
+#                        resource (direct engine). The .geniespace.json is authored
+#                        in the Genie editor UI and exported into the repository
+#                        with `databricks bundle generate` (no hand-written Genie
+#                        JSON, no REST provisioning notebook).
+# Dependency           : ../src/genie/sales_genie.geniespace.json
+# Naming               : genie_ prefix (pending governance edit, see README of fixes)
+# =====================================================================================
+
+resources:
+  genie_spaces:
+    sales_genie:
+      title: genie_sales_analytics
+      warehouse_id: ${var.warehouse_id}
+      file_path: ../src/genie/sales_genie.geniespace.json

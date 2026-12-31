@@ -1,0 +1,34 @@
+# =====================================================================================
+# Title                : Bundle Root Configuration (databricks.yml)
+# Bundle               : databricks-unified-bi-accelerator
+# Author               : elviejodiaz
+# Purpose/Description  : Root bundle configuration for the BI accelerator portfolio
+#                        pilot on Databricks Free Edition. One default target per
+#                        platform rules (single workspace, single catalog, one schema
+#                        per solution). SQL source files use static qualified object
+#                        names; resource definitions use bundle variables.
+# Platform             : Databricks Free Edition (serverless only, one 2X-Small
+#                        SQL warehouse). Azure stack is reference architecture only.
+# =====================================================================================
+
+bundle:
+  name: databricks-unified-bi-accelerator
+
+# genie_spaces resources are only supported by the direct deployment engine
+engine: direct
+
+# Resource-level parameterization only (see dabs_conventions.md rule 3).
+# No identifiers or credentials are stored in the repository: pass the
+# warehouse id at validate/deploy time with --var.
+variables:
+  warehouse_id:
+    description: "ID of the single 2X-Small SQL warehouse powering the deploy job, dashboard and Genie Agent"
+
+include:
+  - resources/*.yml
+
+# Single target: environment separation is out of scope on Free Edition
+# (target_edition.md rule 5, dabs_conventions.md rule 4).
+targets:
+  default:
+    mode: development

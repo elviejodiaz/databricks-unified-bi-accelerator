@@ -1,0 +1,83 @@
+# =====================================================================================
+# Title                : Deploy Job Resource - BI Accelerator
+# Bundle               : databricks-unified-bi-accelerator
+# Author               : elviejodiaz
+# Purpose/Description  : Declares the ONDEMAND-BI-ACCELERATOR-DEPLOY Lakeflow Job:
+#                        a sequential SQL task chain on the single 2X-Small SQL
+#                        warehouse that creates the Gold star schema, seeds the
+#                        synthetic data and creates the shared metric view.
+#                        Sequential by design: one task at a time on one small
+#                        warehouse (target_edition.md rules 3 and 7).
+# =====================================================================================
+
+resources:
+  jobs:
+    ondemand_bi_accelerator_deploy:
+      name: ONDEMAND-BI-ACCELERATOR-DEPLOY
+      tasks:
+        # --- Infrastructure: ensure catalog and schema exist before any DDL ---
+        - task_key: create_infrastructure
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/ddl/00_create_infrastructure.sql
+        # --- DDL: dimensions first (fact has informational FKs to them) ---
+        - task_key: create_dim_customers
+          depends_on:
+            - task_key: create_infrastructure        # --- DDL: dimensions first (fact has informational FKs to them) ---
+        - task_key: create_dim_customers
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/ddl/dim_customers.sql
+        - task_key: create_dim_products
+          depends_on:
+            - task_key: create_dim_customers
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/ddl/dim_products.sql
+        - task_key: create_dim_locations
+          depends_on:
+            - task_key: create_dim_products
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/ddl/dim_locations.sql
+        - task_key: create_dim_dates
+          depends_on:
+            - task_key: create_dim_locations
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/ddl/dim_dates.sql
+        - task_key: create_fact_sales
+          depends_on:
+            - task_key: create_dim_dates
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/ddl/fact_sales.sql
+        # --- Seed: dimensions, then fact (FKs resolve) ---
+        - task_key: seed_dimensions
+          depends_on:
+            - task_key: create_fact_sales
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/data/seed_dims.sql
+        - task_key: seed_fact_sales
+          depends_on:
+            - task_key: seed_dimensions
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/data/seed_fact.sql
+        # --- Semantic layer: shared metric view over seeded tables ---
+        - task_key: create_metric_view
+          depends_on:
+            - task_key: seed_fact_sales
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/ddl/mtv_sales_kpis.sql

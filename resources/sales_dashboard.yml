@@ -1,0 +1,18 @@
+# =====================================================================================
+# Title                : Sales Dashboard Resource Wrapper
+# Bundle               : databricks-unified-bi-accelerator
+# Author               : elviejodiaz
+# Purpose/Description  : Declares the AI/BI dashboard resource. The .lvdash.json is
+#                        authored in the dashboard editor UI and exported into the
+#                        repository with `databricks bundle generate` (no hand-
+#                        written dashboard JSON in this repo).
+# Dependency           : ../src/dashboards/dash_sales_performance.lvdash.json
+# Naming               : dash_ prefix per asset_nomenclature.md
+# =====================================================================================
+
+resources:
+  dashboards:
+    sales_performance_dashboard:
+      display_name: dash_sales_performance
+      file_path: ../src/dashboards/dash_sales_performance.lvdash.json
+      warehouse_id: ${var.warehouse_id}
