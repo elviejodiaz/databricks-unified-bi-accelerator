@@ -1,0 +1,409 @@
+{
+  "config": {
+    "sample_questions": [
+      {
+        "id": "01f204a1d778146883102ffa80852f18",
+        "question": [
+          "What is total gross sales vs net revenue for 2026?"
+        ]
+      },
+      {
+        "id": "01f204a1ef151969b8f6c5e753257bc1",
+        "question": [
+          "Show net revenue year over year"
+        ]
+      },
+      {
+        "id": "01f204a1ef16187fae8300d5af07c483",
+        "question": [
+          "Compare gross profit margins online vs offline"
+        ]
+      },
+      {
+        "id": "01f204a1ef171685a5fc2aab035e39e0",
+        "question": [
+          "Who are the top 5 enterprise customers by gross sales?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "column_configs": [
+          {
+            "column_name": "customer_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "customer_name",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "customer_segment",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "updated_at",
+            "enable_format_assistance": true
+          }
+        ],
+        "identifier": "main.bi_accelerator.gld_sales_dim_customers"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "calendar_date",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "calendar_month",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "calendar_quarter",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "calendar_year",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "date_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "day_of_week",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ],
+        "identifier": "main.bi_accelerator.gld_sales_dim_dates"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "country",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "latitude",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "location_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "longitude",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "region",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ],
+        "identifier": "main.bi_accelerator.gld_sales_dim_locations"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "product_category",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product_name",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "sku",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "unit_cost",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "unit_price",
+            "enable_format_assistance": true
+          }
+        ],
+        "identifier": "main.bi_accelerator.gld_sales_dim_products"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "customer_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "date_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "location_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "quantity",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "sale_id",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "sales_channel",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "total_amount",
+            "enable_format_assistance": true
+          }
+        ],
+        "identifier": "main.bi_accelerator.gld_sales_fct_sales"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "calendar_date",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "calendar_month",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "calendar_quarter",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "calendar_year",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "country",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "customer_name",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "customer_segment",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "gross_sales"
+          },
+          {
+            "column_name": "margin_pct"
+          },
+          {
+            "column_name": "net_revenue"
+          },
+          {
+            "column_name": "product_category",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "region",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "sales_channel",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ],
+        "identifier": "main.bi_accelerator.mtv_sales_kpis"
+      }
+    ]
+  },
+  "instructions": {
+    "example_question_sqls": [
+      {
+        "id": "01f204a1066b1b99a3b7336a28d9c065",
+        "question": [
+          "What is total net revenue?"
+        ],
+        "sql": [
+          "SELECT SUM(f.total_amount - p.unit_cost * f.quantity) AS net_revenue\r\n",
+          "FROM main.bi_accelerator.gld_sales_fct_sales f\r\n",
+          "JOIN main.bi_accelerator.gld_sales_dim_products p\r\n",
+          "  ON f.product_id = p.product_id"
+        ]
+      },
+      {
+        "id": "01f204a111621395824aa3440cba8e35",
+        "question": [
+          "Net Revenue YoY"
+        ],
+        "sql": [
+          "WITH yearly_sales AS (\r\n",
+          "    SELECT d.calendar_year,\r\n",
+          "           SUM(f.total_amount - p.unit_cost * f.quantity) AS net_revenue\r\n",
+          "    FROM main.bi_accelerator.gld_sales_fct_sales f\r\n",
+          "    JOIN main.bi_accelerator.gld_sales_dim_products p\r\n",
+          "      ON f.product_id = p.product_id\r\n",
+          "    JOIN main.bi_accelerator.gld_sales_dim_dates d\r\n",
+          "      ON f.date_id = d.date_id\r\n",
+          "    GROUP BY d.calendar_year\r\n",
+          ")\r\n",
+          "SELECT cur.calendar_year,\r\n",
+          "       cur.net_revenue AS current_net_revenue,\r\n",
+          "       prev.net_revenue AS prior_net_revenue,\r\n",
+          "       (cur.net_revenue - prev.net_revenue) / prev.net_revenue * 100 AS yoy_pct\r\n",
+          "FROM yearly_sales cur\r\n",
+          "LEFT JOIN yearly_sales prev\r\n",
+          "  ON cur.calendar_year = prev.calendar_year + 1\r\n",
+          "ORDER BY cur.calendar_year"
+        ]
+      },
+      {
+        "id": "01f204c4e9bf1d9388154b240610051b",
+        "question": [
+          "Gross Sales"
+        ],
+        "sql": [
+          "SELECT MEASURE(gross_sales) AS gross_sales FROM main.bi_accelerator.mtv_sales_kpis GROUP BY ALL"
+        ]
+      },
+      {
+        "id": "01f204c52a391284899def9a1e2f3aa7",
+        "question": [
+          "Net Revenue"
+        ],
+        "sql": [
+          "SELECT MEASURE(net_revenue) AS net_revenue FROM main.bi_accelerator.mtv_sales_kpis GROUP BY ALL"
+        ]
+      },
+      {
+        "id": "01f204c556b11be0ae2327c88d822252",
+        "question": [
+          "Margin %"
+        ],
+        "sql": [
+          "SELECT MEASURE(margin_pct) AS margin_pct FROM main.bi_accelerator.mtv_sales_kpis GROUP BY ALL"
+        ]
+      },
+      {
+        "id": "01f204c58b0911819d2a09ffbfe73b17",
+        "question": [
+          "Gross sales by region"
+        ],
+        "sql": [
+          "SELECT region, MEASURE(gross_sales) AS gross_sales FROM main.bi_accelerator.mtv_sales_kpis GROUP BY ALL ORDER BY gross_sales DESC"
+        ]
+      },
+      {
+        "id": "01f204c6167e1fdb9c60514f8de6d797",
+        "question": [
+          "Show net revenue year over year"
+        ],
+        "sql": [
+          "SELECT \r\n",
+          "calendar_year AS year,\r\n",
+          "MEASURE(net_revenue) AS net_revenue\r\n",
+          "FROM main.bi_accelerator.mtv_sales_kpis \r\n",
+          "GROUP BY ALL\r\n",
+          "ORDER BY year DESC"
+        ]
+      }
+    ],
+    "join_specs": [
+      {
+        "id": "01f2049dfd0c1efdb3b45ec4895afd08",
+        "left": {
+          "alias": "gld_sales_fct_sales",
+          "identifier": "main.bi_accelerator.gld_sales_fct_sales"
+        },
+        "right": {
+          "alias": "gld_sales_dim_customers",
+          "identifier": "main.bi_accelerator.gld_sales_dim_customers"
+        },
+        "sql": [
+          "`gld_sales_fct_sales`.`customer_id` = `gld_sales_dim_customers`.`customer_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "id": "01f2049dfd0d1a9a8b5b008d88b8e544",
+        "left": {
+          "alias": "gld_sales_fct_sales",
+          "identifier": "main.bi_accelerator.gld_sales_fct_sales"
+        },
+        "right": {
+          "alias": "gld_sales_dim_dates",
+          "identifier": "main.bi_accelerator.gld_sales_dim_dates"
+        },
+        "sql": [
+          "`gld_sales_fct_sales`.`date_id` = `gld_sales_dim_dates`.`date_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "id": "01f2049dfd0e13df993519a93bcb6641",
+        "left": {
+          "alias": "gld_sales_fct_sales",
+          "identifier": "main.bi_accelerator.gld_sales_fct_sales"
+        },
+        "right": {
+          "alias": "gld_sales_dim_locations",
+          "identifier": "main.bi_accelerator.gld_sales_dim_locations"
+        },
+        "sql": [
+          "`gld_sales_fct_sales`.`location_id` = `gld_sales_dim_locations`.`location_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "id": "01f2049dfd0e1cd0a7f21df3e2697934",
+        "left": {
+          "alias": "gld_sales_fct_sales",
+          "identifier": "main.bi_accelerator.gld_sales_fct_sales"
+        },
+        "right": {
+          "alias": "gld_sales_dim_products",
+          "identifier": "main.bi_accelerator.gld_sales_dim_products"
+        },
+        "sql": [
+          "`gld_sales_fct_sales`.`product_id` = `gld_sales_dim_products`.`product_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      }
+    ],
+    "text_instructions": [
+      {
+        "content": [
+          "All sales KPIs (gross sales, net revenue, margin %) are pre-defined in the metric view mtv_sales_kpis. Query it instead of recomputing from base tables. Net revenue means gross sales minus cost of goods sold. Filter dates with a raw date range on the date column rather than YEAR()."
+        ],
+        "id": "01f204a075c91f2284608fe123532107"
+      }
+    ]
+  },
+  "version": 2
+}
